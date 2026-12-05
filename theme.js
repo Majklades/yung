@@ -1,3 +1,4 @@
+// Načítá se v <head>, aby se motiv nastavil před vykreslením stránky.
 const themeSettings = document.documentElement.dataset;
 const themePreferenceKey = themeSettings.themeStorageKey || 'site-theme';
 const defaultTheme = themeSettings.themeDefault;
@@ -14,6 +15,13 @@ try {
   console.warn('Unable to read the saved theme preference.', error);
 }
 
+const syncToggleLabel = (theme) => {
+  if (!themeToggle) return;
+  const label = `Přepnout na ${theme === 'dark' ? 'světlý' : 'tmavý'} režim`;
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.title = label;
+};
+
 const applyTheme = (theme) => {
   document.documentElement.dataset.theme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -21,12 +29,7 @@ const applyTheme = (theme) => {
   if (themeColor && themeColorValue) {
     themeColor.content = themeColorValue;
   }
-
-  if (themeToggle) {
-    const targetTheme = theme === 'dark' ? 'light' : 'dark';
-    themeToggle.setAttribute('aria-label', `Přepnout na ${targetTheme === 'light' ? 'světlý' : 'tmavý'} režim`);
-    themeToggle.title = `Přepnout na ${targetTheme === 'light' ? 'světlý' : 'tmavý'} režim`;
-  }
+  syncToggleLabel(theme);
 };
 
 applyTheme(savedTheme || defaultTheme || (systemTheme.matches ? 'light' : 'dark'));
@@ -35,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle = document.querySelector('.theme-toggle');
   if (!themeToggle) return;
 
-  applyTheme(document.documentElement.dataset.theme);
+  syncToggleLabel(document.documentElement.dataset.theme);
   themeToggle.addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     savedTheme = theme;
