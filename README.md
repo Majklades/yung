@@ -2,7 +2,7 @@
 
 **Aktuální verze: v2.1**
 
-Statický vícestránkový web prezentující tvorbu producenta a sound engineera **yunga** (Michal Polák) a nezávislého rapového kolektivu **YUNG WONDERS** z Kladna.
+Statický vícestránkový web prezentující tvorbu producenta a sound engineera **yunga** (Michal Polák) a nezávislého rapového kolektivu **YUNG WONDERS** z Kladna. Repozitář slouží k hostování portfolia přes **GitHub Pages**.
 
 ---
 
@@ -54,27 +54,6 @@ Statický vícestránkový web prezentující tvorbu producenta a sound engineer
 * **Čistý stack bez závislostí:** Postaveno výhradně na sémantickém HTML5, moderním CSS3 a čistém JavaScriptu (Vanilla JS) bez nutnosti sestavovacího procesu (build step).
 * **Tmavý a světlý režim:** Automatická detekce systémového nastavení (`prefers-color-scheme`), manuální přepínač v hlavičce a podpora výchozího motivu pro konkrétní podstránky (např. `odmocnina16.html`).
 * **Přístupnost a responzivita:** Plná podpora ovládání z klávesnice, ARIA atributy pro interaktivní prvky, podpora `prefers-reduced-motion` a optimalizace pro mobilní zařízení i tisk (`@media print`).
-
----
-
-## Spuštění a nasazení
-
-Web nevyžaduje žádnou instalaci ani kompilaci.
-
-1. **Lokální spuštění:** Otevřete `index.html` přímo v prohlížeči nebo spusťte libovolný lokální HTTP server (např. `npx serve` nebo rozšíření *Live Server* ve VS Code).
-2. **Nasazení na hosting:** Nahrajte všechny HTML, CSS a JS soubory do kořenového adresáře webu a veškeré mediální podklady (`.webp`, `.mp3`) do podsložky **`res/`** (GitHub Pages, Netlify, Vercel nebo klasický webhosting).
-
----
-
-## Potřebné mediální soubory (`res/`)
-
-Pro správné zobrazení všech prvků musí být ve složce **`res/`** uloženy následující soubory:
-
-* **Loga a ikony:** `res/NEW_YW_logo_ALT2.webp`, `res/yung_trans.webp`, `res/NOVE_YW_zluta.webp`
-* **Portréty a fotky crew:** `res/yung_small.webp`, `res/yung.webp`, `res/gazz.webp`, `res/dan2.webp`, `res/pepa.webp`, `res/ywspol1_small.webp`, `res/ywspol2_small.webp`, `res/ywspol3_small.webp`
-* **Obaly alb a singlů:** `res/COVER_YWTAPE.webp`, `res/wondering_final.webp`, `res/notmyselfenough_final.webp`, `res/halfawake.webp`, `res/MOCNIN4.webp`, `res/mudhead2.webp`, `res/CIM_VIC_TIM_MIN.webp`, `res/nerikejnic1.webp`, `res/nerikejnic2.webp`, `res/nerikejnic3.webp`, `res/odmocnina_alt.webp`, `res/hromyablesky.webp`
-* **Plakáty koncertů:** `res/koncert24.webp`, `res/koncert25.webp`, `res/koncert26.webp`
-* **Audio ukázky:** `res/fleš_demo2.mp3`, `res/Nezapomen.mp3`
 
 ---
 
