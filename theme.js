@@ -3,6 +3,7 @@ const themeSettings = document.documentElement.dataset;
 const themePreferenceKey = themeSettings.themeStorageKey || 'site-theme';
 const defaultTheme = themeSettings.themeDefault;
 const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 let savedTheme = null;
 let themeToggle = null;
 
@@ -23,8 +24,7 @@ const syncToggleLabel = (theme) => {
 };
 
 const applyTheme = (theme) => {
-  document.documentElement.dataset.theme = theme;
-  const themeColor = document.querySelector('meta[name="theme-color"]');
+  themeSettings.theme = theme;
   const themeColorValue = themeSettings[theme === 'light' ? 'themeColorLight' : 'themeColorDark'];
   if (themeColor && themeColorValue) {
     themeColor.content = themeColorValue;
@@ -38,9 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle = document.querySelector('.theme-toggle');
   if (!themeToggle) return;
 
-  syncToggleLabel(document.documentElement.dataset.theme);
+  syncToggleLabel(themeSettings.theme);
   themeToggle.addEventListener('click', () => {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const theme = themeSettings.theme === 'dark' ? 'light' : 'dark';
     savedTheme = theme;
     applyTheme(theme);
     try {

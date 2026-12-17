@@ -48,9 +48,8 @@ if (topnavMenu) {
 }
 
 const sectionLinks = [...document.querySelectorAll('.topnav-links a')].flatMap((link) => {
-  const url = new URL(link.href, window.location.href);
-  const target = url.pathname === window.location.pathname && url.hash
-    ? document.getElementById(decodeURIComponent(url.hash.slice(1)))
+  const target = link.pathname === location.pathname && link.hash
+    ? document.getElementById(decodeURIComponent(link.hash.slice(1)))
     : null;
   return target ? [{ link, target }] : [];
 });
@@ -63,7 +62,7 @@ if (topnav && sectionLinks.length) {
     const activeLine = topnav.getBoundingClientRect().bottom + 24;
     let current = sectionLinks[0];
 
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
       current = sectionLinks[sectionLinks.length - 1];
     } else {
       for (const section of sectionLinks) {
@@ -88,7 +87,7 @@ if (topnav && sectionLinks.length) {
 
   const scheduleSectionUpdate = () => {
     if (!scrollFrame) {
-      scrollFrame = window.requestAnimationFrame(updateCurrentSection);
+      scrollFrame = requestAnimationFrame(updateCurrentSection);
     }
   };
 
@@ -99,21 +98,24 @@ if (topnav && sectionLinks.length) {
 }
 
 const album = document.querySelector('.secret-album');
-const tracklist = document.querySelector('.track-whispers');
-const tracklistToggle = document.querySelector('.tracklist-toggle');
-
-if (album && tracklist && tracklistToggle) {
-  tracklistToggle.addEventListener('click', () => {
-    const isExpanded = tracklistToggle.getAttribute('aria-expanded') === 'true';
-    tracklistToggle.setAttribute('aria-expanded', String(!isExpanded));
-    tracklistToggle.textContent = isExpanded ? 'Odhalit tracklist' : 'Skrýt tracklist';
-    tracklist.setAttribute('aria-hidden', String(isExpanded));
-    album.classList.toggle('is-tracks-revealed', !isExpanded);
-  });
-}
 
 if (album) {
+  const tracklist = album.querySelector('.track-whispers');
+  const tracklistToggle = album.querySelector('.tracklist-toggle');
+
+  if (tracklist && tracklistToggle) {
+    tracklistToggle.addEventListener('click', () => {
+      const isExpanded = tracklistToggle.getAttribute('aria-expanded') === 'true';
+      tracklistToggle.setAttribute('aria-expanded', String(!isExpanded));
+      tracklistToggle.textContent = isExpanded ? 'Odhalit tracklist' : 'Skrýt tracklist';
+      tracklist.setAttribute('aria-hidden', String(isExpanded));
+      album.classList.toggle('is-tracks-revealed', !isExpanded);
+    });
+  }
+
   const coverImage = album.querySelector('.secret-cover img');
+  const albumVars = ['--album-pointer-x', '--album-pointer-y', '--album-tilt-x', '--album-tilt-y'];
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
   const setAlbumPointerPosition = (event) => {
     if (event.pointerType === 'touch') return;
@@ -121,8 +123,8 @@ if (album) {
     const bounds = album.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
 
-    const pointerX = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-    const pointerY = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+    const pointerX = clamp01((event.clientX - bounds.left) / bounds.width);
+    const pointerY = clamp01((event.clientY - bounds.top) / bounds.height);
 
     album.style.setProperty('--album-pointer-x', `${pointerX * 100}%`);
     album.style.setProperty('--album-pointer-y', `${pointerY * 100}%`);
@@ -130,24 +132,19 @@ if (album) {
     if (coverImage) {
       const coverBounds = coverImage.getBoundingClientRect();
       if (coverBounds.width && coverBounds.height) {
-        const coverX = Math.min(1, Math.max(0, (event.clientX - coverBounds.left) / coverBounds.width));
-        const coverY = Math.min(1, Math.max(0, (event.clientY - coverBounds.top) / coverBounds.height));
+        const coverX = clamp01((event.clientX - coverBounds.left) / coverBounds.width);
+        const coverY = clamp01((event.clientY - coverBounds.top) / coverBounds.height);
         album.style.setProperty('--album-tilt-x', `${(0.5 - coverY) * 12}deg`);
         album.style.setProperty('--album-tilt-y', `${(coverX - 0.5) * 12}deg`);
       }
     }
 
-    if (!album.classList.contains('is-illuminated')) {
-      album.classList.add('is-illuminated');
-    }
+    album.classList.add('is-illuminated');
   };
 
   album.addEventListener('pointermove', setAlbumPointerPosition);
   album.addEventListener('pointerleave', () => {
-    album.style.setProperty('--album-pointer-x', '50%');
-    album.style.setProperty('--album-pointer-y', '50%');
-    album.style.setProperty('--album-tilt-x', '0deg');
-    album.style.setProperty('--album-tilt-y', '0deg');
+    for (const prop of albumVars) album.style.removeProperty(prop);
     album.classList.remove('is-illuminated');
   });
 }
